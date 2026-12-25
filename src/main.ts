@@ -777,6 +777,7 @@ const render = () => {
           </a>
           <span>·</span>
           <a href="#contact" style="color: var(--accent-primary);">${t.contactBtn}</a>
+          <button type="button" class="card-btn" data-analytics-settings>${lang === 'ru' ? 'Настройки статистики' : 'Statistics preferences'}</button>
         </div>
       </div>
     </footer>

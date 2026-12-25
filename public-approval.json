@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "basis": "Previously published composition 04932d191ca8eb85bd39a7dfc81e0d706d46814a",
-  "pendingOwnerApproval": false,
+  "pendingOwnerApproval": true,
   "releaseApproval": {
     "candidate": "738e20d4730273110ece1490443f35fabf6a233a",
     "approvedAt": "2026-12-25T14:49:20+02:00",
