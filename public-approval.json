@@ -1,7 +1,14 @@
 {
   "schemaVersion": 1,
   "basis": "Previously published composition 04932d191ca8eb85bd39a7dfc81e0d706d46814a",
-  "pendingOwnerApproval": true,
+  "pendingOwnerApproval": false,
+  "releaseApproval": {
+    "candidate": "738e20d4730273110ece1490443f35fabf6a233a",
+    "approvedAt": "2026-12-25T14:49:20+02:00",
+    "scope": "14 existing public cards and links; neutral concept previews replace nine sensitive screenshots; no additions",
+    "manifestDigest": "522b0d6a8b7992ab71a3bb9882301a6eeedc83604d35fd728bb3f4d1e63a9dbc",
+    "contentDigest": "7083ace7e45850b60097d6bd5f6e7d856d88c122065f67ed76fcd477e041646a"
+  },
   "projects": [
     {
       "productKey": "nabiora-marketplace",

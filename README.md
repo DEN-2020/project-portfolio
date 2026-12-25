@@ -8,7 +8,7 @@ There is no owner mode or owner endpoint in the public application. The local ow
 
 ## Review and publication
 
-`public-approval.json` records the proposed card slugs and exact approved links. The current composition is a candidate based on the previous public selection and has `pendingOwnerApproval: true`. `npm run build` permits local review; `npm run release:check` and the Pages workflow refuse deployment until the owner explicitly approves the exact composition.
+`public-approval.json` records the card slugs, exact links and explicit approval of the sanitized candidate. `npm run build` permits local review; `npm run release:check` and Pages require approval matching the exact manifest and tracked source/assets digest. Changed content requires a new review. The approved candidate replaces sensitive screenshots with neutral concept illustrations.
 
 Adding a project requires a reviewed public-only description, safe screenshot, public URL verification, matching manifest entry and explicit approval. A local publication request is a proposal, never permission to publish. Run `npm run verify`, review desktop/mobile, then separately authorize the release. Preserve the verification meta tags and canonical sitemap.
 

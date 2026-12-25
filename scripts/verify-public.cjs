@@ -1,8 +1,24 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
+const crypto = require('node:crypto');
+const cp = require('node:child_process');
 const manifest = JSON.parse(fs.readFileSync('public-approval.json', 'utf8'));
 if (process.argv.includes('--release') && manifest.pendingOwnerApproval !== false) throw Error('Public composition awaits explicit owner approval. Preview only; release blocked.');
+if (process.argv.includes('--release')) {
+  const approval = manifest.releaseApproval;
+  if (approval?.candidate !== '738e20d4730273110ece1490443f35fabf6a233a') throw Error('This public candidate has not been approved');
+  const hash = data => crypto.createHash('sha256').update(data).digest('hex');
+  if (hash(JSON.stringify(manifest.projects)) !== approval.manifestDigest) throw Error('Approved card/link composition changed');
+  if (cp.execFileSync('git', ['ls-files', '--others', '--exclude-standard'], { encoding: 'utf8' }).trim()) throw Error('Untracked files must be reviewed before release');
+  const files = cp.execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(f => f && f !== 'public-approval.json').sort();
+  const digest = files.map(file => {
+    let bytes = fs.readFileSync(file);
+    if (!bytes.includes(0)) bytes = Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n'));
+    return [file, hash(bytes)];
+  });
+  if (hash(JSON.stringify(digest)) !== approval.contentDigest) throw Error('Approved public source/assets changed; new review required');
+}
 const allowed = new Map(manifest.projects.map(p => [p.slug, p]));
 if (!allowed.size || allowed.size !== manifest.projects.length) throw Error('Invalid public approval manifest');
 const source = fs.readFileSync('src/projects.ts', 'utf8');
