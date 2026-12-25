@@ -53,7 +53,6 @@ type ProjectFilter = 'all' | 'live-ready' | ProjectCategory;
 interface AppState {
   language: Language;
   viewMode: 'grouped' | 'grid';
-  visibilityMode: 'all' | 'public';
   projectFilter: ProjectFilter;
   query: string;
   lightboxSlug: string | null;
@@ -64,7 +63,6 @@ const savedLang = (localStorage.getItem('portfolio_lang') as Language) || 'ru';
 const state: AppState = {
   language: savedLang === 'en' || savedLang === 'ru' ? savedLang : 'ru',
   viewMode: 'grouped',
-  visibilityMode: 'public',
   projectFilter: 'all',
   query: '',
   lightboxSlug: null,
@@ -140,11 +138,6 @@ const getSourceInfo = (project: Project, lang: Language) => {
 const getVisibleProjects = (): Project[] => {
   const lang = state.language;
   return projects.filter((p) => {
-    // Public mode is the safe default. Private/local entries are optional
-    // case-study summaries and never expose source links or local paths.
-    if (state.visibilityMode === 'public' && p.visibility !== 'public') {
-      return false;
-    }
     if (state.projectFilter === 'live-ready' && p.demoStatus !== 'live' && p.demoStatus !== 'ready') {
       return false;
     }
@@ -604,7 +597,7 @@ const render = () => {
   document.documentElement.lang = lang;
 
   const visible = getVisibleProjects();
-  const modeProjects = state.visibilityMode === 'public' ? projects.filter((p) => p.visibility === 'public') : projects;
+  const modeProjects = projects;
   const liveCount = modeProjects.filter((p) => p.demoStatus === 'live' || p.demoStatus === 'ready').length;
   const categoryTones = ['emerald', 'amber', 'indigo', 'cyan', 'purple', 'indigo'];
   const filterLabel = state.projectFilter === 'all'
@@ -638,17 +631,6 @@ const render = () => {
           </button>
         </div>
 
-        <!-- Visibility Mode Switcher -->
-        <div class="mode-toggle" title="Switch between public projects and closed-source case studies">
-          <button class="mode-toggle__btn ${state.visibilityMode === 'all' ? 'mode-toggle__btn--active mode-dev' : ''}" type="button" data-visibility="all" aria-label="${escapeHtml(t.devModeBtn)}" aria-pressed="${state.visibilityMode === 'all'}">
-            <i data-lucide="layers"></i>
-            <span>${t.devModeBtn}</span>
-          </button>
-          <button class="mode-toggle__btn ${state.visibilityMode === 'public' ? 'mode-toggle__btn--active' : ''}" type="button" data-visibility="public" aria-label="${escapeHtml(t.publicModeBtn)}" aria-pressed="${state.visibilityMode === 'public'}">
-            <i data-lucide="globe"></i>
-            <span>${t.publicModeBtn}</span>
-          </button>
-        </div>
 
         <a class="topbar__link" href="https://github.com/DEN-2020" target="_blank" rel="noreferrer">
           <i data-lucide="git-branch"></i>
@@ -788,7 +770,7 @@ const render = () => {
           <strong>${t.footerBrand}</strong> · Full-Stack, FinTech & Media Systems.
         </div>
         <div class="site-footer__links">
-          <span>${state.visibilityMode === 'all' ? t.footerModeDev : t.footerModePublic}</span>
+          <span>${t.footerModePublic}</span>
           <span>·</span>
           <a href="https://github.com/DEN-2020" target="_blank" rel="noreferrer" style="color: var(--accent-primary);">
             github.com/DEN-2020
@@ -899,17 +881,6 @@ const bindEvents = () => {
     state.query = '';
     state.projectFilter = 'all';
     render();
-  });
-
-  // Visibility Mode Switch
-  document.querySelectorAll<HTMLButtonElement>('[data-visibility]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.dataset.visibility as 'all' | 'public';
-      if (mode) {
-        state.visibilityMode = mode;
-        render();
-      }
-    });
   });
 
   // View Mode Switch (Grouped vs Grid)

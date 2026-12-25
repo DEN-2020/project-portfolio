@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "basis": "Previously published composition 04932d191ca8eb85bd39a7dfc81e0d706d46814a",
+  "pendingOwnerApproval": true,
+  "projects": [
+    {
+      "productKey": "nabiora-marketplace",
+      "slug": "nabiora-marketplace",
+      "siteUrl": "https://nabiora.com/en/egypt"
+    },
+    {
+      "productKey": "nabiora-community",
+      "slug": "nabiora-community",
+      "siteUrl": "https://community.nabiora.com/en"
+    },
+    {
+      "productKey": "nizam-al-tayyibat",
+      "slug": "nizam-al-tayyibat",
+      "siteUrl": "https://nizam-al-tayyibat.pages.dev/"
+    },
+    {
+      "productKey": "world-debt-clock",
+      "slug": "world-debt-clock",
+      "siteUrl": "https://world-debt-clock.pages.dev/"
+    },
+    {
+      "productKey": "pocket-rates-pwa",
+      "slug": "pocket-rates-pwa",
+      "siteUrl": "https://den-2020.github.io/pocket-rates-pwa/"
+    },
+    {
+      "productKey": "calc",
+      "slug": "calc",
+      "siteUrl": "https://den-2020.github.io/calc/"
+    },
+    {
+      "productKey": "car-calc",
+      "slug": "car-calc",
+      "siteUrl": "https://den-2020.github.io/car-calc/"
+    },
+    {
+      "productKey": "profit-calc",
+      "slug": "profit-calc",
+      "siteUrl": null
+    },
+    {
+      "productKey": "volumepilot",
+      "slug": "volumepilot-website",
+      "siteUrl": "https://volumepilot.pages.dev/"
+    },
+    {
+      "productKey": "nightvoice",
+      "slug": "nightvoice",
+      "siteUrl": null
+    },
+    {
+      "productKey": "pdf-editor",
+      "slug": "pdf-editor",
+      "siteUrl": "https://pdf.crawlvero.com/"
+    },
+    {
+      "productKey": "kids-tracker",
+      "slug": "kids-tracker",
+      "siteUrl": "https://kidstracker-ed3e9.web.app/"
+    },
+    {
+      "productKey": "kitchen-cad",
+      "slug": "kitchen-cad",
+      "siteUrl": "https://kitchen-cad.pages.dev/"
+    },
+    {
+      "productKey": "crawlvero",
+      "slug": "seo-studio",
+      "siteUrl": "https://crawlvero.com/"
+    }
+  ]
+}

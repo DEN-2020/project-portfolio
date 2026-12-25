@@ -1,10 +1,18 @@
 # DEN-2020 Project Portfolio
 
-Public portfolio for selected DEN-2020 projects: web apps, calculators, published sites, and high-level summaries of private engineering work.
+Public portfolio for an explicitly reviewed selection of DEN-2020 projects.
 
-The portfolio is intentionally curated. It is not an automatic inventory of every local Git repository: archives, duplicates, experiments without a stable story, infrastructure, and internal tooling are excluded. A private or local project may be shown as a case-study summary, but its source code, local path, internal repository name, credentials, network identifiers, and private data must never be published here.
+This checkout contains public content only. Owner records, drafts, infrastructure inventories, local paths and internal links must stay outside the repository and outside its build. A browser toggle, query parameter or CSS hiding is not access control.
 
-The deployed site opens in **Public only** mode. **All case studies** adds private/local summaries; it does not grant access to their repositories or environments. Public-demo availability and source-code visibility are tracked separately, because a live product can still use a private repository. Because every word and asset shipped to GitHub Pages is public, this toggle is presentation—not an access-control mechanism.
+There is no owner mode or owner endpoint in the public application. The local owner catalogue is maintained separately and is not imported by this project. A private source repository may belong to a publicly approved product; source availability is labelled separately.
+
+## Review and publication
+
+`public-approval.json` records the proposed card slugs and exact approved links. The current composition is a candidate based on the previous public selection and has `pendingOwnerApproval: true`. `npm run build` permits local review; `npm run release:check` and the Pages workflow refuse deployment until the owner explicitly approves the exact composition.
+
+Adding a project requires a reviewed public-only description, safe screenshot, public URL verification, matching manifest entry and explicit approval. A local publication request is a proposal, never permission to publish. Run `npm run verify`, review desktop/mobile, then separately authorize the release. Preserve the verification meta tags and canonical sitemap.
+
+This change sanitizes the next source snapshot and build. It does not erase older Git history, existing GitHub files or the currently deployed site. History changes require a separate approved operation.
 
 ## Content checklist
 
@@ -29,7 +37,7 @@ npm run build
 
 The site is deployed to GitHub Pages through the workflow in `.github/workflows/pages.yml`.
 
-The portfolio intentionally avoids local paths, private repository names, secrets, internal URLs, and uncertain wording. Private work is summarized only at a high level.
+Only the reviewed public content is eligible for publication. Do not copy owner reports, backups, catalogues or QA snapshots into this repository.
 
 ## Analytics
 

@@ -36,6 +36,9 @@ jobs:
         run: npm ci
 
       - name: Verify
+        run: npm run release:check
+
+      - name: Verify and build
         run: npm run verify
 
       - name: Upload Pages artifact

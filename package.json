@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node scripts/verify-public.cjs && tsc && vite build",
+    "release:check": "node scripts/verify-public.cjs --release",
     "lint": "eslint .",
     "verify": "npm run lint && npm run build",
     "preview": "vite preview"
