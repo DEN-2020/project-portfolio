@@ -7,7 +7,7 @@ const manifest = JSON.parse(fs.readFileSync('public-approval.json', 'utf8'));
 if (process.argv.includes('--release') && manifest.pendingOwnerApproval !== false) throw Error('Public composition awaits explicit owner approval. Preview only; release blocked.');
 if (process.argv.includes('--release')) {
   const approval = manifest.releaseApproval;
-  if (approval?.candidate !== '738e20d4730273110ece1490443f35fabf6a233a') throw Error('This public candidate has not been approved');
+  if (approval?.candidate !== '6ed041ecdd436575d6f63ca5e7e9abe4adb9a314') throw Error('This public analytics candidate has not been approved');
   const hash = data => crypto.createHash('sha256').update(data).digest('hex');
   if (hash(JSON.stringify(manifest.projects)) !== approval.manifestDigest) throw Error('Approved card/link composition changed');
   if (cp.execFileSync('git', ['ls-files', '--others', '--exclude-standard'], { encoding: 'utf8' }).trim()) throw Error('Untracked files must be reviewed before release');
