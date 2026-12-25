@@ -1,9 +1,5 @@
-import publicAsset0 from './assets/screenshots/marketplace-en-1.png';
-import publicAsset1 from './assets/screenshots/marketplace-ru-1.png';
-import publicAsset2 from './assets/screenshots/marketplace-en-2.png';
-import publicAsset3 from './assets/screenshots/marketplace-en-3.png';
-import publicAsset4 from './assets/screenshots/marketplace-ru-2.png';
-import publicAsset5 from './assets/screenshots/marketplace-ru-3.png';
+import privacyPreview from './assets/portfolio-hero.png';
+
 import publicAsset6 from './assets/screenshots/nabiora-community-en-1.png';
 import publicAsset7 from './assets/screenshots/nabiora-community-ru-1.png';
 import publicAsset8 from './assets/screenshots/nabiora-community-en-2.png';
@@ -27,9 +23,6 @@ import publicAsset25 from './assets/screenshots/volumepilot-site.png';
 import publicAsset26 from './assets/screenshots/nightvoice.png';
 import publicAsset27 from './assets/screenshots/pdf-editor-desktop.webp';
 import publicAsset28 from './assets/screenshots/pdf-editor-mobile.webp';
-import publicAsset29 from './assets/screenshots/kids-tracker-en-1.png';
-import publicAsset30 from './assets/screenshots/kids-tracker-en-2.png';
-import publicAsset31 from './assets/screenshots/kids-tracker-en-3.png';
 import publicAsset32 from './assets/screenshots/kitchen-cad-desktop.webp';
 import publicAsset33 from './assets/screenshots/kitchen-cad-mobile.webp';
 import publicAsset34 from './assets/screenshots/crawlvero-desktop.webp';
@@ -173,6 +166,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    previewKind: "concept",
     "slug": "nabiora-marketplace",
     "name": {
       "en": "Nabiora Marketplace",
@@ -182,22 +176,8 @@ export const projects: Project[] = [
     "type": "ecosystem",
     "visibility": "public",
     "demoStatus": "live",
-    "thumbnail": {
-      "en": publicAsset0,
-      "ru": publicAsset1
-    },
-    "screenshots": {
-      "en": [
-        publicAsset0,
-        publicAsset2,
-        publicAsset3
-      ],
-      "ru": [
-        publicAsset1,
-        publicAsset4,
-        publicAsset5
-      ]
-    },
+    "thumbnail": { en: privacyPreview, ru: privacyPreview },
+    "screenshots": { en: [privacyPreview], ru: [privacyPreview] },
     "badge": {
       "en": "Live Marketplace",
       "ru": "Работает онлайн"
@@ -1053,6 +1033,7 @@ export const projects: Project[] = [
     }
   },
   {
+    previewKind: "concept",
     "slug": "kids-tracker",
     "name": {
       "en": "Kids Tracker Family Suite",
@@ -1062,22 +1043,8 @@ export const projects: Project[] = [
     "type": "app",
     "visibility": "public",
     "demoStatus": "live",
-    "thumbnail": {
-      "en": publicAsset29,
-      "ru": publicAsset29
-    },
-    "screenshots": {
-      "en": [
-        publicAsset29,
-        publicAsset30,
-        publicAsset31
-      ],
-      "ru": [
-        publicAsset29,
-        publicAsset30,
-        publicAsset31
-      ]
-    },
+    "thumbnail": { en: privacyPreview, ru: privacyPreview },
+    "screenshots": { en: [privacyPreview], ru: [privacyPreview] },
     "badge": {
       "en": "Live Family PWA",
       "ru": "Работает онлайн"
